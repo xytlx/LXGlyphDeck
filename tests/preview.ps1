@@ -1,11 +1,11 @@
-﻿param([string]$Exe = "$PSScriptRoot/../bin/CodeFont.exe")
+﻿param([string]$Exe = "$PSScriptRoot/../bin/XytlxGlyphDeck.exe")
 $ErrorActionPreference='Stop'
 if (!(Test-Path $Exe)){throw 'FAIL: no desktop window'}
 [IO.Directory]::CreateDirectory((Join-Path $PSScriptRoot "../.qa")) | Out-Null
 Add-Type -AssemblyName PresentationFramework
 $asm=[Reflection.Assembly]::LoadFrom((Resolve-Path $Exe))
-if(!$asm.GetType('CodeFont.Studio')){throw 'FAIL: preview window missing'}
-$studio=[CodeFont.Studio]::new()
+if(!$asm.GetType('XytlxGlyphDeck.Studio')){throw 'FAIL: preview window missing'}
+$studio=[XytlxGlyphDeck.Studio]::new()
 $win=$studio.Window
 function Invoke-Action($key) {
     $win.FindName($key).RaiseEvent([Windows.RoutedEventArgs]::new([Windows.Controls.Button]::ClickEvent))

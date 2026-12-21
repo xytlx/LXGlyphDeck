@@ -11,7 +11,7 @@ using System.Windows.Media;
 using System.Windows.Markup;
 using Microsoft.Win32;
 
-namespace CodeFont {
+namespace XytlxGlyphDeck {
     public sealed class Studio {
         public Window Window {get;private set;}
         readonly Trial trial;
@@ -102,7 +102,7 @@ namespace CodeFont {
                 MessageBoxResult.Cancel)==MessageBoxResult.OK;
         }
         void Download(object sender,RoutedEventArgs e) {
-            if(!Confirm("从微软下载 VS Code","将在浏览器下载 1.151.1 Windows x64 ZIP（约 364 MB）。\n请保留 ZIP，稍后回到 CodeFont 中选择。不会自动运行。\n\n"+Trial.Download)) return;
+            if(!Confirm("从微软下载 VS Code","将在浏览器下载 1.151.1 Windows x64 ZIP（约 364 MB）。\n请保留 ZIP，稍后回到 XytlxGlyphDeck 中选择。不会自动运行。\n\n"+Trial.Download)) return;
             try {Process.Start(new ProcessStartInfo(Trial.Download){UseShellExecute=true});}
             catch(Exception) {MessageBox.Show(Window,"请在浏览器中打开\n"+Trial.Download,"无法打开浏览器");}
         }
@@ -177,11 +177,11 @@ namespace CodeFont {
                 };
                 if(picker.ShowDialog(Window)!=true)return;
                 string source=picker.FileName;
-                if(!Confirm("创建独立试用副本",choice+"\n\n来源  "+source+"\n新建  "+trial.Home+
+                if(!Confirm("创建独立试用副本","仅在您有权复制和修改该软件时继续。请勿分发修改后的副本。不确定时请取消，仅使用预览。\n\n"+choice+"\n\n来源  "+source+"\n新建  "+trial.Home+
                     "\n\n约需 1.5 GB 可用空间。只修改副本的工作台样式。此方式未经官方支持，会触发安装损坏或 Unsupported 提示。更新可能覆盖样式。\n\n可关闭副本后点「恢复原样」。是否继续？"))return;
                 await Run(()=>trial.Create(source,family,pixels));
             } else {
-                if(!Confirm("更换副本字体","仅应用到 "+trial.Home+"\n\n"+choice+"\n\n非官方样式可能触发安装损坏提示。请先关闭试用副本。"))return;
+                if(!Confirm("更换副本字体","仅在您有权复制和修改该软件时继续。请勿分发修改后的副本。不确定时请取消，仅使用预览。\n\n仅应用到 "+trial.Home+"\n\n"+choice+"\n\n非官方样式可能触发安装损坏提示。请先关闭试用副本。"))return;
                 await Run(()=>trial.Apply(family,pixels));
             }
         }

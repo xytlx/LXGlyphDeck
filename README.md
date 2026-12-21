@@ -1,12 +1,15 @@
-# CodeFont · VS Code 界面字体助手
+# XytlxGlyphDeck · VS Code 界面字体助手
+
+> [权利与来源](RIGHTS.md) · [下载最新版](https://github.com/xytlx/XytlxGlyphDeck/releases/latest)　原项目名为 CodeFont，0.1.1 起改用 XytlxGlyphDeck。保留原有版权署名和历史版本以便追溯。仅在您有权复制和修改该软件时继续。请勿分发修改后的副本。不确定时请取消，仅使用预览。
+
 
 Windows x64 桌面小工具，在独立的 VS Code 便携副本中试用本机字体与 11–16 px 字号。菜单栏、侧栏文件名、标签、状态栏可同屏预览。助手不安装扩展，无需管理员权限或账号。
 
-![CodeFont 中文主窗口](docs/preview.png)
+![XytlxGlyphDeck 中文主窗口](docs/preview.png)
 
 ## 首次使用
 
-1. 解压 `CodeFont-Windows-x64.zip` 到可写的本地短路径目录，双击 `CodeFont.exe`。如果已拿到单独的 exe，也可直接双击。需要 .NET Framework 4.8 和至少 1.5 GB 可用空间。首版未签名。
+1. 解压 `XytlxGlyphDeck-Windows-x64.zip` 到可写的本地短路径目录，双击 `XytlxGlyphDeck.exe`。如果已拿到单独的 exe，也可直接双击。需要 .NET Framework 4.8 和至少 1.5 GB 可用空间。首版未签名。
 2. 选择字体和字号，然后点「选择 ZIP 或 Code.exe」。请使用[微软 1.151.1 Windows x64 ZIP](https://update.code.visualstudio.com/1.151.1/win32-x64-archive/stable)，可选 ZIP 本身或全新解压目录里的 Code.exe。确认后会在助手旁新建 `CF-Trial`。不会自动启动 VS Code。
 3. 点「启动副本」。首次可按 Esc 跳过欢迎页，按 Ctrl+N 看空白标签。保存并关闭试用窗口后，点「应用字体」或「恢复原样」，再启动。每个目录只管理一份副本，移动时请将助手和 CF-Trial 放在一起。
 
@@ -41,10 +44,10 @@ Windows x64 桌面小工具，在独立的 VS Code 便携副本中试用本机�
 # 将上述官方 ZIP 放到 .qa/VSCode.zip，另行原样解压到 .qa/original
 ./tests/core.ps1 -Package .qa/VSCode.zip -Original .qa/original
 New-Item -ItemType Directory .qa/real, .qa/gui
-Copy-Item bin/CodeFont.exe .qa/real/
-Copy-Item bin/CodeFont.exe .qa/gui/
-./tests/real.ps1 -Exe .qa/real/CodeFont.exe -Zip .qa/VSCode.zip -Family 微软雅黑
-python tests/gui.py .qa/gui/CodeFont.exe .qa/VSCode.zip
+Copy-Item bin/XytlxGlyphDeck.exe .qa/real/
+Copy-Item bin/XytlxGlyphDeck.exe .qa/gui/
+./tests/real.ps1 -Exe .qa/real/XytlxGlyphDeck.exe -Zip .qa/VSCode.zip -Family 微软雅黑
+python tests/gui.py .qa/gui/XytlxGlyphDeck.exe .qa/VSCode.zip
 # 在已提交、工作区干净的 Git 仓库内制作新发行目录
 ./package.ps1 .qa/dist
 python tests/release.py .qa/dist
@@ -54,8 +57,8 @@ python tests/release.py .qa/dist
 
 ## 许可与第三方
 
-CodeFont 的原创代码、图标和说明采用 MIT 许可。系统组件 .NET Framework、WPF、Segoe MDL2 Assets 和本机字体由 Windows 提供，未打包字体文件。Microsoft Visual Studio Code 由微软单独许可，见[软件许可](https://code.visualstudio.com/license)和原包中的第三方声明。仅引用产品名称、文件路径与匹配指纹。此工具与微软没有隶属关系。请勿把试用副本连同程序分享。
+XytlxGlyphDeck 的原创代码、图标和说明采用 MIT 许可。系统组件 .NET Framework、WPF、Segoe MDL2 Assets 和本机字体由 Windows 提供，未打包字体文件。Microsoft Visual Studio Code 由微软单独许可，见[软件许可](https://code.visualstudio.com/license)和原包中的第三方声明。仅引用产品名称、文件路径与匹配指纹。此工具与微软没有隶属关系。请勿把试用副本连同程序分享。
 
-## 0.1.0
+## 0.1.1
 
-首个本地版本，提供中文预览、指定微软构建验证、独立创建、再次应用、启动和按字节恢复。未上传或发布到外部平台。
+新增使用权限提醒，继续识别旧版创建的试用副本，方便恢复原样。

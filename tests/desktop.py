@@ -12,7 +12,7 @@ class Info(c.Structure):
 u.CreateDesktopW.restype=w.HANDLE
 u.CreateDesktopW.argtypes=[w.LPCWSTR,c.c_void_p,c.c_void_p,w.DWORD,w.DWORD,c.c_void_p]
 def spawn(path,arguments):
-    desktop='CodeFontTest'+uuid.uuid4().hex
+    desktop='XytlxGlyphDeckTest'+uuid.uuid4().hex
     h=u.CreateDesktopW(desktop,None,None,0,0x1ff,None)
     if not h: raise c.WinError(c.get_last_error())
     si=Start()
@@ -33,7 +33,7 @@ if __name__=='__main__':
     sample=root/'Sample'
     sample.mkdir(exist_ok=True)
     text=sample/'demo.txt'
-    text.write_text('CodeFont sample\n',encoding='utf8')
+    text.write_text('XytlxGlyphDeck sample\n',encoding='utf8')
     for var in ('APPDATA','LOCALAPPDATA','USERPROFILE','TEMP','TMP'):
         p=root/'test-profile'/var
         p.mkdir(parents=True,exist_ok=True)

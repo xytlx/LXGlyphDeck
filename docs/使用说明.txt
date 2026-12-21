@@ -1,7 +1,9 @@
-CodeFont 0.1.0  |  VS Code 界面字体助手
+仅在您有权复制和修改该软件时继续。请勿分发修改后的副本。不确定时请取消，仅使用预览。
+
+XytlxGlyphDeck 0.1.1  |  VS Code 界面字体助手
 
 适用 Windows 10 / 11 x64 和 .NET Framework 4.8 或更高版本。
-双击 CodeFont.exe 即可预览本机字体。无需安装、管理员权限、终端或账号。
+双击 XytlxGlyphDeck.exe 即可预览本机字体。无需安装、管理员权限、终端或账号。
 程序未签名，请从可信来源获取。若系统或单位策略拦截，请停止操作。
 
 先看你需要改哪里
@@ -12,7 +14,7 @@ CodeFont 0.1.0  |  VS Code 界面字体助手
 
 第一次使用
 
-  1  把 CodeFont.exe 放在可写的本地短路径文件夹，留出至少 1.5 GB 空间。
+  1  把 XytlxGlyphDeck.exe 放在可写的本地短路径文件夹，留出至少 1.5 GB 空间。
      点「获取官方 ZIP」，确认后由浏览器下载微软 1.151.1 Windows x64 ZIP。
      下载地址为 https://update.code.visualstudio.com/1.151.1/win32-x64-archive/stable
      已经有这个 ZIP 可以直接用。无需安装或解压 VS Code。
@@ -48,7 +50,7 @@ CodeFont 0.1.0  |  VS Code 界面字体助手
   选错文件可直接重选。源文件校验失败时从上面的地址重新获取指定版本。
   更新、其他工具修改、路径重定向或目录不全会让助手停止。
   若被占用，退出试用窗口后等几秒再试。不要强制关闭个人程序。
-  若路径太长或副本已改变，在新的本地短路径文件夹放一份 CodeFont.exe，
+  若路径太长或副本已改变，在新的本地短路径文件夹放一份 XytlxGlyphDeck.exe，
   使用干净 ZIP 重建，原有副本留作核对。切勿把新版本覆盖到副本上。
   解压中断可能留下 cf- 开头的临时目录，不要运行其中的文件。
 
@@ -57,7 +59,7 @@ CodeFont 0.1.0  |  VS Code 界面字体助手
   助手本地处理，不上传资料，不自动下载或运行 VS Code。
   下载按钮会在你确认后打开微软链接。VS Code 自身可能访问网络。
   便携数据目录并非系统沙盒。请勿在试用环境中登录同步或处理敏感项目。
-  CodeFont 以 MIT 许可提供，详见 LICENSE。本工具与微软没有隶属关系。
+  XytlxGlyphDeck 以 MIT 许可提供，详见 LICENSE。本工具与微软没有隶属关系。
   Windows、系统字体和 VS Code 由各自权利方许可，本包不含 VS Code。
   https://code.visualstudio.com/license
   https://code.visualstudio.com/docs/setup/portable
