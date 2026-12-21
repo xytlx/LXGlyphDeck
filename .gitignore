@@ -1,0 +1,9 @@
+.qa/
+bin/
+CF-Trial/
+*.user
+*.suo
+*.zip
+*.pdb
+*.exe
+*.log
