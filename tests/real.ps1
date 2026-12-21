@@ -3,7 +3,7 @@ $ErrorActionPreference='Stop'
 $exePath=(Resolve-Path $Exe).Path
 if ($exePath -notlike '*\.qa\*') {throw 'Run a copy inside .qa only'}
 [Reflection.Assembly]::LoadFrom($exePath)|Out-Null
-$t=[XytlxGlyphDeck.Trial]::new((Split-Path $exePath))
+$t=[LXGlyphDeck.Trial]::new((Split-Path $exePath))
 if(!$Resume){$t.Create((Resolve-Path $Zip).Path,$Family,16)}
 foreach($state in 'custom','restored'){
     if($state -eq 'restored'){$t.Restore()}

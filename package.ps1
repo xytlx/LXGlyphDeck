@@ -4,20 +4,20 @@ Push-Location $PSScriptRoot
 try {
     if(Test-Path -LiteralPath $Destination){throw 'Choose a new output folder. Existing folders are never overwritten.'}
     if(!$DesktopOnly -and (git status --porcelain)){throw 'Commit the tested source before packaging.'}
-    $exe=Get-Item bin/XytlxGlyphDeck.exe
-    if($exe.VersionInfo.FileVersion -ne '0.1.1.0'){throw 'Build XytlxGlyphDeck 0.1.1 first.'}
+    $exe=Get-Item bin/LXGlyphDeck.exe
+    if($exe.VersionInfo.FileVersion -ne '0.1.2.0'){throw 'Build LXGlyphDeck 0.1.2 first.'}
     $dist=(New-Item -ItemType Directory -Path $Destination).FullName
     Copy-Item -LiteralPath $exe.FullName,LICENSE,'docs/使用说明.txt' -Destination $dist
-    $desktop=Join-Path $dist 'XytlxGlyphDeck-Windows-x64.zip'
+    $desktop=Join-Path $dist 'LXGlyphDeck-Windows-x64.zip'
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     $zip=[IO.Compression.ZipFile]::Open($desktop,'Create')
     try {
-        foreach($name in 'XytlxGlyphDeck.exe','LICENSE','使用说明.txt'){
+        foreach($name in 'LXGlyphDeck.exe','LICENSE','使用说明.txt'){
             [IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip,(Join-Path $dist $name),$name) | Out-Null
         }
     } finally {$zip.Dispose()}
     if(!$DesktopOnly) {
-        git archive --format=zip --output="$dist/XytlxGlyphDeck-Source.zip" HEAD
+        git archive --format=zip --output="$dist/LXGlyphDeck-Source.zip" HEAD
         if($LASTEXITCODE){throw 'Cannot create source zip'}
     }
     $list=Get-ChildItem -LiteralPath $dist -File | Sort-Object Name | ForEach-Object {

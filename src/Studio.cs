@@ -11,7 +11,7 @@ using System.Windows.Media;
 using System.Windows.Markup;
 using Microsoft.Win32;
 
-namespace XytlxGlyphDeck {
+namespace LXGlyphDeck {
     public sealed class Studio {
         public Window Window {get;private set;}
         readonly Trial trial;
@@ -102,7 +102,7 @@ namespace XytlxGlyphDeck {
                 MessageBoxResult.Cancel)==MessageBoxResult.OK;
         }
         void Download(object sender,RoutedEventArgs e) {
-            if(!Confirm("从微软下载 VS Code","将在浏览器下载 1.151.1 Windows x64 ZIP（约 364 MB）。\n请保留 ZIP，稍后回到 XytlxGlyphDeck 中选择。不会自动运行。\n\n"+Trial.Download)) return;
+            if(!Confirm("从微软下载 VS Code","将在浏览器下载 1.151.1 Windows x64 ZIP（约 364 MB）。\n请保留 ZIP，稍后回到 LXGlyphDeck 中选择。不会自动运行。\n\n"+Trial.Download)) return;
             try {Process.Start(new ProcessStartInfo(Trial.Download){UseShellExecute=true});}
             catch(Exception) {MessageBox.Show(Window,"请在浏览器中打开\n"+Trial.Download,"无法打开浏览器");}
         }

@@ -1,7 +1,7 @@
 ﻿# Rasterize the same simple geometric A as the WPF header, at each shell size.
 Add-Type -AssemblyName System.Drawing
 $sizes=16,24,32,48,64,128,256
-$writer=[IO.BinaryWriter]::new([IO.File]::Create("$PSScriptRoot/../bin/xytlxglyphdeck.ico"))
+$writer=[IO.BinaryWriter]::new([IO.File]::Create("$PSScriptRoot/../bin/lxglyphdeck.ico"))
 $images=[Collections.Generic.List[byte[]]]::new()
 try {
     $writer.Write([UInt16]0)

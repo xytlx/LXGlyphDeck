@@ -1,4 +1,4 @@
-﻿param([string]$Exe = "$PSScriptRoot/../bin/XytlxGlyphDeck.exe",
+﻿param([string]$Exe = "$PSScriptRoot/../bin/LXGlyphDeck.exe",
       [string]$Package, [string]$Original)
 $ErrorActionPreference='Stop'
 $base=Join-Path $PSScriptRoot "../.qa/t$([guid]::NewGuid().ToString('N').Substring(0,6))"
@@ -19,7 +19,7 @@ function Confirm-Stop([scriptblock]$op,$label) {
 }
 Confirm-Result (Test-Path $Exe) "standalone program"
 [Reflection.Assembly]::LoadFrom((Resolve-Path $Exe)) | Out-Null
-$trial=[XytlxGlyphDeck.Trial]::new($base)
+$trial=[LXGlyphDeck.Trial]::new($base)
 Confirm-Result (!$trial.Exists) 'no implicit trial'
 $bad=Join-Path $base 'other.zip'
 Set-Content $bad 'wrong'
@@ -106,7 +106,7 @@ Confirm-Stop {$trial.Restore()} 'preserve third party edits'
 if ($Original) {
     $root=(Resolve-Path $Original).Path
     $inputExe=Join-Path $root 'Code.exe'
-    $other=[XytlxGlyphDeck.Trial]::new((New-Item -ItemType Directory "$base/第二份").FullName)
+    $other=[LXGlyphDeck.Trial]::new((New-Item -ItemType Directory "$base/第二份").FullName)
     Confirm-Stop {$other.Create((Join-Path $trial.Editor 'Code.exe'),'Arial',14)} 'reject used portable'
     $other.Create($inputExe,'Arial',14)
     Confirm-Result ($other.Read().Family -eq 'Arial' -and (Get-FileHash "$root/$css").Hash -eq $pristine) 'clean extracted source stays clean'

@@ -3,7 +3,7 @@ import sys, os, subprocess
 from pathlib import Path
 from desktop import spawn,k,w
 app,zipfile=(Path(s).resolve() for s in sys.argv[1:])
-assert '.qa' in app.parts and app.name=='XytlxGlyphDeck.exe' and app.exists()
+assert '.qa' in app.parts and app.name=='LXGlyphDeck.exe' and app.exists()
 assert not (app.parent/'CF-Trial').exists() and not (app.parent/'gui.log').exists()
 fx=Path(os.environ['WINDIR'])/'Microsoft.NET/Framework64/v4.0.30319'
 test=app.parent/'Gui.exe'

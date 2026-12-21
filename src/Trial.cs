@@ -7,7 +7,7 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 
-namespace XytlxGlyphDeck {
+namespace LXGlyphDeck {
     public sealed class Trial {
         public const string Download = "https://update.code.visualstudio.com/1.151.1/win32-x64-archive/stable";
         const string ZipHash = "4e6ab3d7468ea9c0aeb743c81a38af44031605be9e410f62d6f830ed5e46d75a";
@@ -103,7 +103,7 @@ namespace XytlxGlyphDeck {
 
         void Owned() {
             string flag=Path.Combine(Home,Marker);
-            Require(File.Exists(flag) && Directory.Exists(Editor),"找不到完整的试用副本。请将 XytlxGlyphDeck.exe 放在新文件夹中重建。");
+            Require(File.Exists(flag) && Directory.Exists(Editor),"找不到完整的试用副本。请将 LXGlyphDeck.exe 放在新文件夹中重建。");
             Local(flag);
             Require(new FileInfo(flag).Length<256 && File.ReadAllText(flag)==MarkerText,Changed);
             foreach(string path in new[]{"data","data/user-data","data/extensions","data/tmp"}) {
@@ -142,7 +142,7 @@ namespace XytlxGlyphDeck {
         }
         public void Create(string source,string family,int pixels) {
             var style=new StyleChoice(family,pixels);
-            Require(!Exists,"已有 CF-Trial 文件夹，不能覆盖。请重新打开 XytlxGlyphDeck，或放到新文件夹再试。");
+            Require(!Exists,"已有 CF-Trial 文件夹，不能覆盖。请重新打开 LXGlyphDeck，或放到新文件夹再试。");
             string parent=Path.GetDirectoryName(Home);
             Local(parent);
             source=Path.GetFullPath(source);

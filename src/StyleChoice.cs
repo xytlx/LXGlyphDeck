@@ -4,7 +4,7 @@ using System.IO;
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace XytlxGlyphDeck {
+namespace LXGlyphDeck {
     public sealed class StyleChoice {
         public string Family {get; private set;}
         public int Pixels {get; private set;}
@@ -32,7 +32,7 @@ namespace XytlxGlyphDeck {
 .monaco-workbench .part.statusbar .statusbar-item .statusbar-item-label,
 .monaco-workbench .quick-input-widget .monaco-list-row .label-name";
         public string Suffix() {
-            return "\n/* XytlxGlyphDeck 1 " + Pixels.ToString(CultureInfo.InvariantCulture) + " " + Family + " */\n" +
+            return "\n/* LXGlyphDeck 1 " + Pixels.ToString(CultureInfo.InvariantCulture) + " " + Family + " */\n" +
                 Selector.Replace("\r","") + " {\n  font-family: \"" + Family +
                 "\", \"Segoe UI\", \"Microsoft YaHei UI\", sans-serif !important;\n  font-size: " +
                 Pixels.ToString(CultureInfo.InvariantCulture) + "px !important;\n}\n";
@@ -40,7 +40,7 @@ namespace XytlxGlyphDeck {
         public static StyleChoice Parse(byte[] file, int offset) {
             if(file.Length == offset) return null;
             string tail = Encoding.UTF8.GetString(file,offset,file.Length-offset);
-            var match = Regex.Match(tail, @"\A\n/\* XytlxGlyphDeck 1 (1[1-6]) (.+?) \*/\n");
+            var match = Regex.Match(tail, @"\A\n/\* LXGlyphDeck 1 (1[1-6]) (.+?) \*/\n");
             if(match.Success) {
                 var style = new StyleChoice(match.Groups[2].Value, int.Parse(match.Groups[1].Value,CultureInfo.InvariantCulture));
                 if(style.Suffix() == tail) return style;

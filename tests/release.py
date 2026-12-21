@@ -1,11 +1,11 @@
-"""Read-only archive and distribution audit for the local 0.1.1 deliverables."""
+"""Read-only archive and distribution audit for the local 0.1.2 deliverables."""
 from pathlib import Path,PurePosixPath
 import hashlib,zipfile,stat,sys,subprocess
 base=Path(__file__).resolve().parents[1]
 dist=Path(sys.argv[1])
-desktop={'XytlxGlyphDeck.exe','LICENSE','使用说明.txt'}
-user='XytlxGlyphDeck-Windows-x64.zip'
-source='XytlxGlyphDeck-Source.zip'
+desktop={'LXGlyphDeck.exe','LICENSE','使用说明.txt'}
+user='LXGlyphDeck-Windows-x64.zip'
+source='LXGlyphDeck-Source.zip'
 def audit(z):
     seen=set()
     for i in z.infolist():
@@ -44,5 +44,5 @@ with zipfile.ZipFile(dist/source) as z:
             data=data.replace(b'\r\n',b'\n')
             head=head.replace(b'\r\n',b'\n')
         assert data==head, n
-assert (base/'bin/XytlxGlyphDeck.exe').read_bytes()==(dist/'XytlxGlyphDeck.exe').read_bytes()
+assert (base/'bin/LXGlyphDeck.exe').read_bytes()==(dist/'LXGlyphDeck.exe').read_bytes()
 print('OK - desktop files, checksums, archives and HEAD source match')
