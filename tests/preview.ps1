@@ -1,6 +1,7 @@
 ﻿param([string]$Exe = "$PSScriptRoot/../bin/CodeFont.exe")
 $ErrorActionPreference='Stop'
 if (!(Test-Path $Exe)){throw 'FAIL: no desktop window'}
+[IO.Directory]::CreateDirectory((Join-Path $PSScriptRoot "../.qa")) | Out-Null
 Add-Type -AssemblyName PresentationFramework
 $asm=[Reflection.Assembly]::LoadFrom((Resolve-Path $Exe))
 if(!$asm.GetType('CodeFont.Studio')){throw 'FAIL: preview window missing'}
