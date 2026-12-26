@@ -18,7 +18,35 @@ namespace LXGlyphDeck {
         readonly ComboBox families;
         readonly Slider dial;
         readonly string initial;
+        bool originalView;
         bool busy;
+        bool remembered = true;
+
+        void ShowLanguage(bool redraw) {
+            foreach(string key in new[]{"English","Chinese"}) {
+                bool active=CopyText.Chinese==(key=="Chinese");
+                Btn(key).Background=active?Brushes.White:Brushes.Transparent;
+                Btn(key).Foreground=active?Accent:(Brush)Window.FindResource("Dim");
+                Btn(key).FontWeight=active?FontWeights.Bold:FontWeights.Normal;
+                Btn(key).ToolTip=remembered ? CopyText.Get(key=="English"?92:93) : CopyText.Get(94);
+            }
+            Text("Location").Text=CopyText.Get(34)+trial.Home;
+            if(redraw) {
+                bool keep=originalView;
+                Refresh(false);
+                Preview(keep);
+            }
+        }
+        void SetLanguage(bool chinese) {
+            if (busy)return;
+            remembered=CopyText.Select(Window,chinese);
+            ShowLanguage(true);
+        }
+        void ShowSample() {
+            string value=Part<TextBox>("TryText").Text;
+            Text("Specimen").Text=String.IsNullOrWhiteSpace(value)?CopyText.Get(6):value;
+            Text("Specimen").FontSize=value.Length>6?30:46;
+        }
         bool ready;
         T Part<T>(string name) where T:FrameworkElement {return (T)Window.FindName(name);}
         Button Btn(string name) {return Part<Button>(name);}
@@ -32,11 +60,12 @@ namespace LXGlyphDeck {
             trial=new Trial(Path.GetDirectoryName(asm.Location));
             using(var stream=asm.GetManifestResourceStream("Studio.xaml"))
                 Window=(Window)XamlReader.Load(stream);
+            CopyText.Paint(Window);
             var area=SystemParameters.WorkArea;
             Window.Height=Math.Min(Window.Height,area.Height);
             Window.Width=Math.Min(Window.Width,area.Width);
             trial.Progress=message=>Window.Dispatcher.InvokeAsync(()=>Text("Detail").Text=message);
-            Text("Location").Text="试用目录  "+trial.Home;
+            Text("Location").Text=CopyText.Get(34)+trial.Home;
             families=Part<ComboBox>("Typeface");
             dial=Part<Slider>("SizeDial");
             var zh=XmlLanguage.GetLanguage("zh-cn");
@@ -44,11 +73,15 @@ namespace LXGlyphDeck {
                 .Where(StyleChoice.Allowed).Distinct().OrderBy(n=>n).ToList();
             var priority=new[]{"微软雅黑","Microsoft YaHei UI","等线","宋体","黑体","楷体","Segoe UI","Consolas","Arial"};
             var sorted=priority.Where(names.Contains).Concat(names.Except(priority)).ToArray();
-            initial=sorted.First();
+            initial=sorted.Contains("Segoe UI") ? "Segoe UI" : sorted.First();
             families.ItemsSource=sorted;
+            Btn("English").Click+=delegate {SetLanguage(false);};
+            Btn("Chinese").Click+=delegate {SetLanguage(true);};
+            Part<TextBox>("TryText").TextChanged+=delegate {ShowSample();};
+            ShowLanguage(false);
             families.SelectionChanged+=delegate {Preview(false);};
             dial.ValueChanged+=delegate {Preview(false);};
-            Btn("Reset").Click+=delegate {Choose(initial,14);};
+            Btn("Reset").Click+=delegate {Part<TextBox>("TryText").Clear(); Choose(initial,14);};
             Btn("CustomView").Click+=delegate {Preview(false);};
             Btn("DefaultView").Click+=delegate {Preview(true);};
             Btn("HelpButton").Click+=delegate {Guide(true);};
@@ -62,7 +95,7 @@ namespace LXGlyphDeck {
                 if(e.Key==Key.Escape && Part<Border>("HelpLayer").Visibility==Visibility.Visible) Guide(false);
             };
             Window.Closing+=delegate(object sender,System.ComponentModel.CancelEventArgs e) {
-                if(busy) {e.Cancel=true; Text("State").Text="请等当前操作完成后再关闭";}
+                if(busy) {e.Cancel=true; Text("State").Text=CopyText.Get(40);}
             };
             Choose(initial,14);
             Refresh(true);
@@ -75,6 +108,8 @@ namespace LXGlyphDeck {
         }
         void Preview(bool original) {
             if(FontName==null)return;
+            originalView=original;
+            ShowSample();
             var font=new FontFamily(original?"Segoe UI":FontName);
             Text("Specimen").FontFamily=new FontFamily(FontName);
             Text("SizeLabel").Text=Size+" px";
@@ -88,9 +123,9 @@ namespace LXGlyphDeck {
                 Btn(key).Background=active?Accent:Brushes.Transparent;
                 Btn(key).Foreground=active?Brushes.White:(Brush)Window.FindResource("Dim");
             }
-            Text("PreviewHint").Text=original?"原样模拟 · 预览对比不会更改下方将应用的选择。":
-                Size>=16?"大字可能截断 · 代码、终端和系统原生菜单保持原样。":
-                "模拟预览 · 代码、终端和系统原生菜单保持原样。";
+            Text("PreviewHint").Text=original?CopyText.Get(41):
+                Size>=16?CopyText.Get(42):
+                CopyText.Get(18);
         }
         void Guide(bool open) {
             Part<Grid>("Dashboard").Visibility=open?Visibility.Collapsed:Visibility.Visible;
@@ -102,9 +137,9 @@ namespace LXGlyphDeck {
                 MessageBoxResult.Cancel)==MessageBoxResult.OK;
         }
         void Download(object sender,RoutedEventArgs e) {
-            if(!Confirm("从微软下载 VS Code","将在浏览器下载 1.151.1 Windows x64 ZIP（约 364 MB）。\n请保留 ZIP，稍后回到 LXGlyphDeck 中选择。不会自动运行。\n\n"+Trial.Download)) return;
+            if(!Confirm(CopyText.Get(43),CopyText.Get(44)+Trial.Download)) return;
             try {Process.Start(new ProcessStartInfo(Trial.Download){UseShellExecute=true});}
-            catch(Exception) {MessageBox.Show(Window,"请在浏览器中打开\n"+Trial.Download,"无法打开浏览器");}
+            catch(Exception) {MessageBox.Show(Window,CopyText.Get(45)+Trial.Download,CopyText.Get(46));}
         }
         void Status(string title,string note,bool error=false) {
             Text("State").Foreground=error?Brushes.Maroon:Accent;
@@ -113,19 +148,19 @@ namespace LXGlyphDeck {
         }
         void Failure(Exception e) {
             string note=e is InvalidDataException ? e.Message :
-                "请检查空间和写入权限，把助手放在路径较短的本地文件夹重试。"+e.Message;
-            Status("操作已停止",note,true);
+                CopyText.Get(47)+e.Message;
+            Status(CopyText.Get(48),note,true);
         }
         void Refresh(bool load) {
             bool exists=trial.Exists;
             ready=false;
             Btn("Launch").Visibility=Btn("Undo").Visibility=exists?Visibility.Visible:Visibility.Collapsed;
-            Btn("Apply").Content=exists?"应用字体":"选择 ZIP 或 Code.exe";
+            Btn("Apply").Content=exists?CopyText.Get(49):CopyText.Get(22);
             Btn("Apply").Style=exists?(Style)Window.FindResource(typeof(Button)):(Style)Window.FindResource("Primary");
             Btn("Apply").IsEnabled=!exists;
             Btn("Launch").IsEnabled=Btn("Undo").IsEnabled=false;
             if(!exists) {
-                Status("创建独立试用副本","仅支持 VS Code 1.151.1 · Windows x64 全新解压版。不会改动日常安装。");
+                Status(CopyText.Get(50),CopyText.Get(51));
                 return;
             }
             try {
@@ -133,12 +168,12 @@ namespace LXGlyphDeck {
                 Btn("Undo").IsEnabled=style!=null;
                 Btn("Apply").IsEnabled=Btn("Launch").IsEnabled=ready=true;
                 if(style==null) {
-                    Status("副本已恢复原样","可直接启动，也可重新选择字体。副本的个人设置已保留。");
+                    Status(CopyText.Get(52),CopyText.Get(53));
                     Preview(true);
                 } else {
                     if(load && families.Items.Contains(style.Family)) Choose(style.Family,style.Pixels);
-                    Status("试用副本  ·  "+style.Family+"  "+style.Pixels+" px",
-                        families.Items.Contains(style.Family)?"仅副本生效。可能显示安装损坏提示，恢复原样后重启即可。":"该字体已不在可选列表，请重新选择或恢复原样。");
+                    Status(CopyText.Get(54)+style.Family+"  "+style.Pixels+" px",
+                        families.Items.Contains(style.Family)?CopyText.Get(55):CopyText.Get(56));
                 }
             } catch(Exception ex) { Failure(ex); }
         }
@@ -150,11 +185,11 @@ namespace LXGlyphDeck {
             Part<Grid>("Dashboard").IsEnabled=false;
             bar.IsIndeterminate=true;
             bar.Visibility=Visibility.Visible;
-            Status("请稍候","正在检查试用环境…");
+            Status(CopyText.Get(57),CopyText.Get(58));
             try {
                 await Task.Run(operation);
                 Refresh(false);
-                if(launching) Status("已请求启动试用副本","请在独立窗口查看效果。保存并关闭副本后，可调整或恢复。");
+                if(launching) Status(CopyText.Get(59),CopyText.Get(60));
             } catch(Exception ex) {
                 Refresh(false);
                 Failure(ex.GetBaseException());
@@ -171,22 +206,22 @@ namespace LXGlyphDeck {
             string choice=family+"   "+pixels+" px";
             if(!ready) {
                 var picker=new OpenFileDialog{
-                    Title="选择微软 1.151.1 的 ZIP 或全新解压的 Code.exe",
-                    Filter="VS Code 解压版 (*.zip, Code.exe)|*.zip;Code.exe|ZIP 文件|*.zip|解压目录中的 Code.exe|Code.exe",
+                    Title=CopyText.Get(61),
+                    Filter=CopyText.Get(62),
                     CheckFileExists=true,Multiselect=false,RestoreDirectory=true, DereferenceLinks=false
                 };
                 if(picker.ShowDialog(Window)!=true)return;
                 string source=picker.FileName;
-                if(!Confirm("创建独立试用副本","仅在您有权复制和修改该软件时继续。请勿分发修改后的副本。不确定时请取消，仅使用预览。\n\n"+choice+"\n\n来源  "+source+"\n新建  "+trial.Home+
-                    "\n\n约需 1.5 GB 可用空间。只修改副本的工作台样式。此方式未经官方支持，会触发安装损坏或 Unsupported 提示。更新可能覆盖样式。\n\n可关闭副本后点「恢复原样」。是否继续？"))return;
+                if(!Confirm(CopyText.Get(50),CopyText.Get(63)+choice+CopyText.Get(64)+source+CopyText.Get(65)+trial.Home+
+                    CopyText.Get(66)))return;
                 await Run(()=>trial.Create(source,family,pixels));
             } else {
-                if(!Confirm("更换副本字体","仅在您有权复制和修改该软件时继续。请勿分发修改后的副本。不确定时请取消，仅使用预览。\n\n仅应用到 "+trial.Home+"\n\n"+choice+"\n\n非官方样式可能触发安装损坏提示。请先关闭试用副本。"))return;
+                if(!Confirm(CopyText.Get(67),CopyText.Get(68)+trial.Home+"\n\n"+choice+CopyText.Get(69)))return;
                 await Run(()=>trial.Apply(family,pixels));
             }
         }
         async void Undo(object sender,RoutedEventArgs e) {
-            if(Confirm("恢复副本原样","将恢复微软原始样式，保留副本的设置和文件。请先关闭试用副本。\n\n"+trial.Home))
+            if(Confirm(CopyText.Get(70),CopyText.Get(71)+trial.Home))
                 await Run(trial.Restore);
         }
         async void Launch(object sender,RoutedEventArgs e) {

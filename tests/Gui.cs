@@ -70,6 +70,11 @@ class Gui {
             app=Process.Start(new ProcessStartInfo(args[0]) {UseShellExecute=false, WorkingDirectory=dir});
             Wait(delegate {app.Refresh();win=app.MainWindowHandle;return win!=IntPtr.Zero;},16000,"main");
             Log(Status());
+            if(!Status().Contains("Optional trial"))throw new Exception("Expected English start");
+            Click("Chinese");
+            if(!Status().Contains("试用"))throw new Exception("Expected Simplified Chinese");
+            Click("English");
+            Click("Chinese");
             Click("HelpButton");
             Click("Back");
             Click("Apply");
@@ -93,6 +98,15 @@ class Gui {
             Click("Reset");
             var slider=(RangeValuePattern)Get("SizeDial").GetCurrentPattern(RangeValuePattern.Pattern);
             slider.SetValue(15);
+            if(args[1]=="--preview-only") {
+                Click("DefaultView");
+                Click("CustomView");
+                Click("English");
+                if(Directory.Exists(Path.Combine(dir,"CF-Trial")))throw new Exception("Unexpected trial");
+                if(!app.CloseMainWindow() || !app.WaitForExit(8000))throw new Exception("preview exit");
+                Log("PASS GUI");
+                return;
+            }
             Choose(args[1]);
             Wait(()=>Status().Contains("15 px") && Get("Launch").Current.IsEnabled,125000,"create");
             Log(Status());

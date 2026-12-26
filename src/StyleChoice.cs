@@ -15,7 +15,7 @@ namespace LXGlyphDeck {
         }
         public StyleChoice(string family, int pixels) {
             if (!Allowed(family) || pixels < 11 || pixels > 16)
-                throw new InvalidDataException("请从本机字体列表中选择字体，字号限 11 至 16 px。");
+                throw new InvalidDataException(CopyText.Get(74));
             Family = family;
             Pixels = pixels;
         }
@@ -45,7 +45,7 @@ namespace LXGlyphDeck {
                 var style = new StyleChoice(match.Groups[2].Value, int.Parse(match.Groups[1].Value,CultureInfo.InvariantCulture));
                 if(style.Suffix() == tail) return style;
             }
-            throw new InvalidDataException("发现未知样式，已保留当前文件。请在新文件夹用原版 ZIP 重建。");
+            throw new InvalidDataException(CopyText.Get(75));
         }
     }
 }

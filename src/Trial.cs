@@ -18,9 +18,9 @@ namespace LXGlyphDeck {
         const string Css = "5333c1dd67/resources/app/out/vs/workbench/workbench.desktop.main.css";
         const string Marker = "CodeFont.local";
         const string MarkerText = "CodeFont/1 " + ZipHash;
-        const string Wrong = "仅支持原版 VS Code 1.151.1 Windows x64 ZIP。请从「使用说明」获取，直接选 ZIP 或全新解压的 Code.exe。";
-        const string Changed = "程序文件与原版不符，可能已更新或被改动。已停止，请用原版 ZIP 在新文件夹重建。";
-        const string Unsafe = "路径含链接、网络位置或异常目录。请把程序和 ZIP 放在普通的本地文件夹。";
+        static string Wrong { get { return CopyText.Get(76); } }
+        static string Changed { get { return CopyText.Get(77); } }
+        static string Unsafe { get { return CopyText.Get(78); } }
         public string Home {get; private set;}
         public string Editor {get {return Path.Combine(Home,"Code");}}
         public bool Exists {get {return Directory.Exists(Home) || File.Exists(Home);}}
@@ -103,12 +103,12 @@ namespace LXGlyphDeck {
 
         void Owned() {
             string flag=Path.Combine(Home,Marker);
-            Require(File.Exists(flag) && Directory.Exists(Editor),"找不到完整的试用副本。请将 LXGlyphDeck.exe 放在新文件夹中重建。");
+            Require(File.Exists(flag) && Directory.Exists(Editor),CopyText.Get(79));
             Local(flag);
             Require(new FileInfo(flag).Length<256 && File.ReadAllText(flag)==MarkerText,Changed);
             foreach(string path in new[]{"data","data/user-data","data/extensions","data/tmp"}) {
                 string full=Path.Combine(Editor,path);
-                Require(Directory.Exists(full),"便携数据目录缺失，已停止。请用原版 ZIP 新建副本。");
+                Require(Directory.Exists(full),CopyText.Get(80));
                 Local(full);
             }
         }
@@ -142,7 +142,7 @@ namespace LXGlyphDeck {
         }
         public void Create(string source,string family,int pixels) {
             var style=new StyleChoice(family,pixels);
-            Require(!Exists,"已有 CF-Trial 文件夹，不能覆盖。请重新打开 LXGlyphDeck，或放到新文件夹再试。");
+            Require(!Exists,CopyText.Get(81));
             string parent=Path.GetDirectoryName(Home);
             Local(parent);
             source=Path.GetFullPath(source);
@@ -151,30 +151,30 @@ namespace LXGlyphDeck {
             string original=Path.GetDirectoryName(source);
             Require(zip || Path.GetFileName(source).Equals("Code.exe",StringComparison.OrdinalIgnoreCase),Wrong);
             Require(zip || !(Home+"\\").StartsWith(original+"\\",StringComparison.OrdinalIgnoreCase),Wrong);
-            Require(new DriveInfo(Path.GetPathRoot(Home)).AvailableFreeSpace>1500000000L,"磁盘空间不足，请至少留出 1.5 GB。");
+            Require(new DriveInfo(Path.GetPathRoot(Home)).AvailableFreeSpace>1500000000L,CopyText.Get(82));
             string stage=Path.Combine(parent,"cf-"+Guid.NewGuid().ToString("N").Substring(0,10));
             string root=Path.Combine(stage,"Code");
             Require(!Directory.Exists(stage),Unsafe);
-            Progress("正在核对官方版本和文件指纹…");
+            Progress(CopyText.Get(83));
             if(zip) {
                 using(var fs=File.OpenRead(source)) {
                     Require(fs.Length==364487471 && Digest(fs)==ZipHash,Wrong);
                     fs.Position=0;
-                    Progress("正在解压独立副本，原 ZIP 保持不变…");
+                    Progress(CopyText.Get(84));
                     // Only the pinned Microsoft bytes from this same, write-locked handle.
                     using(var archive=new ZipArchive(fs,ZipArchiveMode.Read)) archive.ExtractToDirectory(root);
                 }
             } else {
                 var entries=Inventory(original,false);
                 Verify(original,false);
-                Progress("正在复制全新解压版…");
+                Progress(CopyText.Get(85));
                 foreach(string relative in entries) {
                     string to=Path.Combine(root,relative);
                     Directory.CreateDirectory(Path.GetDirectoryName(to));
                     File.Copy(Path.Combine(original,relative),to,false);
                 }
             }
-            Progress("正在核对副本的 3,448 个文件…");
+            Progress(CopyText.Get(86));
             Verify(root,false);
             foreach(string dir in new[]{"user-data","extensions","tmp"})
                 Directory.CreateDirectory(Path.Combine(root,"data",dir));
@@ -196,7 +196,7 @@ namespace LXGlyphDeck {
             Owned();
             string exe=Path.Combine(Editor,"Code.exe");
             Local(exe);
-            const string close="请保存并关闭试用副本的窗口，等几秒再试。日常 VS Code 无需关闭。";
+            string close=CopyText.Get(87);
             foreach(var process in Process.GetProcessesByName("Code")) using(process) {
                 try {
                     // A process may already have exited between enumeration and inspection.
@@ -207,7 +207,7 @@ namespace LXGlyphDeck {
             }
             try { using(File.Open(exe,FileMode.Open,FileAccess.Read,FileShare.None)) {} }
             catch(IOException) {throw new InvalidDataException(close);}
-            Progress("正在核对副本的 3,448 个文件…");
+            Progress(CopyText.Get(86));
             Verify(Editor,true);
         }
         public void Apply(string family,int pixels) {

@@ -1,9 +1,9 @@
-"""Read-only archive and distribution audit for the local 0.1.2 deliverables."""
+"""Read-only archive and distribution audit for the local 0.2.0 deliverables."""
 from pathlib import Path,PurePosixPath
 import hashlib,zipfile,stat,sys,subprocess
 base=Path(__file__).resolve().parents[1]
 dist=Path(sys.argv[1])
-desktop={'LXGlyphDeck.exe','LICENSE','使用说明.txt'}
+desktop={'LXGlyphDeck.exe','LICENSE','QuickStart.txt'}
 user='LXGlyphDeck-Windows-x64.zip'
 source='LXGlyphDeck-Source.zip'
 def audit(z):
@@ -34,12 +34,13 @@ with zipfile.ZipFile(dist/source) as z:
     audit(z)
     names={i.filename for i in z.infolist() if not i.is_dir()}
     tracked=set(subprocess.check_output(['git','ls-files','-z'],cwd=base).decode().strip('\0').split('\0'))
-    assert names==tracked, names.symmetric_difference(tracked)
+    prefix="LXGlyphDeck-0.2.0/" if "LXGlyphDeck-0.2.0/LICENSE" in names else ""
+    assert {k.removeprefix(prefix) for k in names}==tracked
     for n in names:
         assert not n.lower().endswith(('.zip','.exe','.dll','.log','.pdb'))
         data=z.read(n)
         assert b'C:\\Users\\' not in data and b'D:\\Desktop\\' not in data
-        head=subprocess.check_output(['git','show','HEAD:'+n],cwd=base)
+        head=subprocess.check_output(['git','show','HEAD:'+n.removeprefix(prefix)],cwd=base)
         if n.endswith(('.ps1','.txt')):
             data=data.replace(b'\r\n',b'\n')
             head=head.replace(b'\r\n',b'\n')
