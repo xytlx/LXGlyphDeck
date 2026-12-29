@@ -5,7 +5,7 @@ try {
     if(Test-Path -LiteralPath $Destination){throw 'Choose a new output folder. Existing folders are never overwritten.'}
     if(!$DesktopOnly -and (git status --porcelain)){throw 'Commit the tested source before packaging.'}
     $exe=Get-Item bin/LXGlyphDeck.exe
-    if($exe.VersionInfo.FileVersion -ne '0.2.0.0'){throw 'Build LXGlyphDeck 0.2.0 first.'}
+    if($exe.VersionInfo.FileVersion -ne '0.2.1.0'){throw 'Build LXGlyphDeck 0.2.1 first.'}
     $dist=(New-Item -ItemType Directory -Path $Destination).FullName
     Copy-Item -LiteralPath $exe.FullName,LICENSE,'docs/QuickStart.txt' -Destination $dist
     $desktop=Join-Path $dist 'LXGlyphDeck-Windows-x64.zip'

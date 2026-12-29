@@ -1,4 +1,4 @@
-"""Read-only archive and distribution audit for the local 0.2.0 deliverables."""
+"""Read-only archive and distribution audit for the local 0.2.1 deliverables."""
 from pathlib import Path,PurePosixPath
 import hashlib,zipfile,stat,sys,subprocess
 base=Path(__file__).resolve().parents[1]
@@ -34,7 +34,7 @@ with zipfile.ZipFile(dist/source) as z:
     audit(z)
     names={i.filename for i in z.infolist() if not i.is_dir()}
     tracked=set(subprocess.check_output(['git','ls-files','-z'],cwd=base).decode().strip('\0').split('\0'))
-    prefix="LXGlyphDeck-0.2.0/" if "LXGlyphDeck-0.2.0/LICENSE" in names else ""
+    prefix="LXGlyphDeck-0.2.1/" if "LXGlyphDeck-0.2.1/LICENSE" in names else ""
     assert {k.removeprefix(prefix) for k in names}==tracked
     for n in names:
         assert not n.lower().endswith(('.zip','.exe','.dll','.log','.pdb'))

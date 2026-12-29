@@ -1,8 +1,11 @@
 # LXGlyphDeck · VS Code 界面字体
 
+**0.2.1**  调整了窗口颜色，保留原有文件和偏好设置。
+
+
 新版首次启动显示英文。选择「简体中文」即可切换，重新打开时会尝试沿用上次的选择。
 
-[English](README.md) · [下载 0.2.0](https://github.com/xytlx/LXGlyphDeck/releases/tag/v0.2.0) · [验证记录](docs/verification.md)
+[English](README.md) · [下载 0.2.1](https://github.com/xytlx/LXGlyphDeck/releases/tag/v0.2.1) · [验证记录](docs/verification.md)
 
 > [权利与来源](RIGHTS.md) · [下载最新版](https://github.com/xytlx/LXGlyphDeck/releases/latest)　原项目名为 CodeFont，0.1.1 版名为 XytlxGlyphDeck，自 0.1.2 起改用 LXGlyphDeck。保留原有版权署名和历史版本以便追溯。仅在您有权复制和修改该软件时继续。请勿分发修改后的副本。不确定时请取消，仅使用预览。
 

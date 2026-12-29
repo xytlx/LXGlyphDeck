@@ -142,7 +142,7 @@ namespace LXGlyphDeck {
             catch(Exception) {MessageBox.Show(Window,CopyText.Get(45)+Trial.Download,CopyText.Get(46));}
         }
         void Status(string title,string note,bool error=false) {
-            Text("State").Foreground=error?Brushes.Maroon:Accent;
+            Text("State").Foreground=error?Brushes.Indigo:Accent;
             Text("State").Text=title;
             Text("Detail").Text=note;
         }

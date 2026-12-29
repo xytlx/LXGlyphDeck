@@ -1,5 +1,8 @@
 # LXGlyphDeck
 
+**0.2.1**  Updated window colors. Your files and saved preferences keep their existing format.
+
+
 Preview editor workbench fonts in a Windows desktop app.
 
 [**Download LXGlyphDeck.exe**](https://github.com/xytlx/LXGlyphDeck/releases/latest/download/LXGlyphDeck.exe) · [All downloads](https://github.com/xytlx/LXGlyphDeck/releases/latest) · [Chinese guide](README.zh-CN.md)
